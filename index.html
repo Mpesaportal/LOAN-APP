@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TrustDemo Loan — TRAINING / DEMO ONLY</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* Modern fintech-like demo styling (single-file) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#0b63ff;
+  --accent-2:#00a99d;
+  --danger:#d9534f;
+  --muted:#6b7280;
+  --glass: rgba(11,99,255,0.06);
+  --radius:14px;
+  --maxw:420px;
+}
+*{box-sizing:border-box}
+body{
+  font-family:Inter, system-ui, Arial, sans-serif;
+  margin:0;
+  background:linear-gradient(180deg,#f7fbff 0%,#f4f7fb 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  width:100%;
+  max-width:var(--maxw);
+  margin:24px;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(12,34,80,0.09);
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  border:1px solid rgba(11,30,80,0.04);
+}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  background:linear-gradient(90deg,#ffffff,#f3f8ff);
+  border-bottom:1px solid rgba(11,30,80,0.03);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px rgba(11,99,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;font-weight:700;font-size:18px;
+}
+.title{font-weight:700;font-size:0.98rem}
+.badge{
+  font-size:0.72rem;
+  background:#fff4f4;
+  color:var(--danger);
+  border:1px solid rgba(217,83,79,0.08);
+  padding:6px 8px;border-radius:999px;font-weight:700;
+}
+.container{padding:18px}
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:14px;
+  box-shadow:0 6px 18px rgba(11,30,80,0.04);
+  border:1px solid rgba(11,30,80,0.03);
+}
+.h1{font-size:1.1rem;margin:0 0 8px 0}
+.h2{font-size:0.95rem;margin:0 0 12px 0;color:var(--muted)}
+.input{display:block;margin-bottom:12px}
+.input label{font-weight:600;font-size:0.86rem;color:#0f172a;display:block;margin-bottom:6px}
+.input input, .input select{
+  width:100%;
+  padding:12px 10px;
+  border-radius:10px;
+  border:1px solid #e6eefc;
+  font-size:0.95rem;
+  background:linear-gradient(180deg,#fff,#fbfdff);
+}
+.row{display:flex;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;
+  padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;
+}
+.btn-primary{background:var(--accent);color:white;box-shadow:0 8px 20px rgba(11,99,255,0.14)}
+.btn-ghost{background:transparent;border:1px solid rgba(11,30,80,0.06);color:var(--muted)}
+.small{font-size:0.85rem;color:var(--muted)}
+.result{
+  margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#f9fdff,#ffffff);
+  border:1px dashed rgba(11,99,255,0.06);
+}
+.disclaimer-strip{
+  background:linear-gradient(90deg,#fff0f0,#fffaf0);
+  color:var(--danger);
+  padding:10px 12px;
+  text-align:center;
+  font-weight:700;
+  font-size:0.78rem;
+}
+.footer{
+  padding:10px 16px;background:linear-gradient(90deg,#ffffff,#fbfdff);
+  border-top:1px solid rgba(11,30,80,0.03);
+  display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--muted)
+}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #f1f6ff}
+.tag{font-size:0.78rem;padding:6px 8px;border-radius:999px;background:rgba(11,30,80,0.04);font-weight:700}
+.notice-educ{
+  margin-top:12px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);
+  border-left:4px solid rgba(0,169,157,0.12);
+  font-size:0.85rem;color:var(--muted)
+}
+.preview-id{
+  margin-top:8px;padding:8px;border-radius:8px;border:1px solid #eef6f9;background:#fcffff;font-size:0.9rem;color:#0a1820
+}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.learn-more{margin-top:10px;font-size:0.82rem;color:var(--muted)}
+/* responsive */
+@media (max-width:420px){
+  .app{margin:12px;border-radius:12px}
+  .header{padding:10px}
+}
+</style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Loan app demo">
+    <div class="header" role="banner">
+      <div class="brand" aria-hidden="true">
+        <div class="logo">TD</div>
+        <div>
+          <div class="title">TrustDemo Loan</div>
+          <div class="small">Educational Demo — UI & UX</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="badge">TRAINING — DO NOT USE</div>
+      </div>
+    </div>
+
+    <!-- prominent disclaimer visible on every screen -->
+    <div class="disclaimer-strip" role="alert">
+      THIS IS A HARLESS TRAINING DEMO. IT DOES NOT PROCESS PAYMENTS OR COLLECT OTPs/PINS. DO NOT USE TO IMPERSONATE REAL PROVIDERS.
+    </div>
+
+    <div class="container">
+      <!-- multi-view area: we'll simulate several screens -->
+      <div id="view-main" class="card" aria-live="polite">
+        <h3 class="h1">Quick demo loan in 3 steps</h3>
+        <p class="h2">A safe, local demo for classroom training. All data is simulated and stored only in your browser.</p>
+
+        <div class="kv"><div><strong>Instant loan</strong><div class="small">From KES 1,000 to KES 50,000</div></div><div class="tag">KES</div></div>
+        <div style="margin-top:12px" class="row">
+          <div style="flex:1">
+            <label class="small">Amount (KES)</label>
+            <input id="amountMain" type="number" min="1000" step="100" value="5000" />
+          </div>
+          <div style="width:120px">
+            <label class="small">Term</label>
+            <select id="termMain">
+              <option value="1">1m</option>
+              <option value="3" selected>3m</option>
+              <option value="6">6m</option>
+              <option value="12">12m</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-primary" id="startApplyBtn">Start Application</button>
+          <button class="btn btn-ghost" id="showHowBtn">How to spot scams</button>
+        </div>
+
+        <div class="notice-educ">
+          <strong>Trainer tip:</strong> Use the "How to spot scams" panel to discuss red flags before demoing the flow.
+        </div>
+      </div>
+
+      <!-- Application form (hidden until clicked) -->
+      <div id="view-apply" class="card" style="display:none">
+        <div class="flex-between"><h3 class="h1">Application — Step 1: Personal</h3><div class="tag">Demo only</div></div>
+        <p class="small">Do not ask for PINs or OTPs. This demo requests only non-sensitive fields.</p>
+
+        <div class="input">
+          <label>Full name</label>
+          <input id="nameField" type="text" placeholder="Jane Student (demo)" />
+        </div>
+
+        <div class="input">
+          <label>Phone (demo)</label>
+          <input id="phoneField" type="tel" placeholder="+2547XXXXXXXX" />
+        </div>
+
+        <div class="input">
+          <label>National ID (demo) — optional</label>
+          <input id="idField" type="text" placeholder="12345678 (demo only)" />
+          <div class="small">This field is simulated — do not enter real ID numbers in public demos.</div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-ghost" id="backToMain1">Back</button>
+          <button class="btn btn-primary" id="toKYC">Next: Upload ID (demo)</button>
+        </div>
+      </div>
+
+      <!-- KYC mock upload -->
+      <div id="view-kyc" class="card" style="display:none">
+        <div class="flex-between"><h3 class="h1">Step 2: Identity (simulated)</h3><div class="tag">No upload</div></div>
+        <p class="small">For training, the "upload" only previews a file locally in your browser and never uploads to a server.</p>
+
+        <label class="small">Choose an image file (ID photo) — demo only</label>
+        <input id="idFile" type="file" accept="image/*" />
+
+        <div id="idPreview" class="preview-id small">No file selected.</div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-ghost" id="backToApply">Back</button>
+          <button class="btn btn-primary" id="toSummary">Next: Summary</button>
+        </div>
+      </div>
+
+      <!-- Summary & simulated approval -->
+      <div id="view-summary" class="card" style="display:none">
+        <div class="flex-between"><h3 class="h1">Step 3: Summary</h3><div class="tag">Client preview</div></div>
+
+        <div class="small" id="summaryText">
+          <!-- populated by JS -->
+        </div>
+
+        <div style="margin-top:12px" class="row">
+          <button class="btn btn-ghost" id="backToKYC">Back</button>
+          <button class="btn btn-primary" id="simulateApprove">Simulate Approval</button>
+        </div>
+
+        <div id="approvalBox" style="display:none;margin-top:12px" class="result">
+          <strong>Approved (demo)</strong>
+          <p class="small">This approval is simulated for classroom discussion. No funds were requested or transferred.</p>
+          <div style="margin-top:8px" class="kv"><div>Monthly</div><div id="monthlyOut">KES 0</div></div>
+          <div class="kv"><div>Total repayable</div><div id="totalOut">KES 0</div></div>
+          <div style="margin-top:10px" class="learn-more small">Trainer: discuss repayment terms, APR, and how fraudsters might show unrealistic terms.</div>
+        </div>
+      </div>
+
+      <!-- How to spot scams (panel) -->
+      <div id="view-how" class="card" style="display:none">
+        <h3 class="h1">How to spot scams — Classroom checklist</h3>
+        <ul class="small" style="padding-left:18px;margin-top:8px">
+          <li><strong>Never</strong> share OTPs or PINs — legitimate providers never ask for them.</li>
+          <li>Check the app/website publisher and official channels — look for subtle typos or different domains.</li>
+          <li>Watch for pressure and urgency — "act now" is a common trick.</li>
+          <li>Verify payment requests out-of-band (call the known official number).</li>
+          <li>Be careful with unsolicited messages on WhatsApp, SMS, or social media.</li>
+        </ul>
+        <div style="margin-top:12px" class="small">Trainer activity: show the demo flow, then ask students to point out anything suspicious in the UI or messages that a fraudster might add.</div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-ghost" id="closeHow">Close</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer" role="contentinfo">
+      <div>
+        <span class="small">Demo UI — For training only</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-ghost" id="exportBtn" title="Export demo submissions">Export</button>
+        <div class="small">v1.0 • No data leaves your browser</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/*
+  Safe demo behavior:
+  - No network requests
+  - All data stored locally (sessionStorage) only if teacher wants.
+  - Prominent TRAINING banners to avoid impersonation.
+*/
+
+(function(){
+  // element refs
+  const viewMain = document.getElementById('view-main');
+  const viewApply = document.getElementById('view-apply');
+  const viewKYC = document.getElementById('view-kyc');
+  const viewSummary = document.getElementById('view-summary');
+  const viewHow = document.getElementById('view-how');
+
+  const startApplyBtn = document.getElementById('startApplyBtn');
+  const showHowBtn = document.getElementById('showHowBtn');
+  const backToMain1 = document.getElementById('backToMain1');
+  const toKYC = document.getElementById('toKYC');
+  const backToApply = document.getElementById('backToApply');
+  const toSummary = document.getElementById('toSummary');
+  const backToKYC = document.getElementById('backToKYC');
+  const simulateApprove = document.getElementById('simulateApprove');
+  const closeHow = document.getElementById('closeHow');
+  const exportBtn = document.getElementById('exportBtn');
+
+  const amountMain = document.getElementById('amountMain');
+  const termMain = document.getElementById('termMain');
+  const nameField = document.getElementById('nameField');
+  const phoneField = document.getElementById('phoneField');
+  const idField = document.getElementById('idField');
+
+  const idFile = document.getElementById('idFile');
+  const idPreview = document.getElementById('idPreview');
+  const summaryText = document.getElementById('summaryText');
+  const approvalBox = document.getElementById('approvalBox');
+  const monthlyOut = document.getElementById('monthlyOut');
+  const totalOut = document.getElementById('totalOut');
+
+  // helper: show view
+  function show(view){
+    [viewMain,viewApply,viewKYC,viewSummary,viewHow].forEach(v=>v.style.display='none');
+    view.style.display='block';
+    window.scrollTo(0,0);
+  }
+
+  // basic demo calculation (same simple model as earlier)
+  function calculateRepayment(amount, months){
+    const apr = 0.24;
+    const monthlyRate = apr/12;
+    const monthlyPayment = (amount * monthlyRate) / (1 - Math.pow(1+monthlyRate, -months));
+    const total = monthlyPayment * months;
+    return {
+      monthly: Math.round(monthlyPayment),
+      total: Math.round(total),
+      apr: (apr*100).toFixed(1)
+    };
+  }
+
+  // start application
+  startApplyBtn.addEventListener('click', function(){
+    // pre-fill application fields from main controls
+    nameField.value = '';
+    phoneField.value = '';
+    idField.value = '';
+    show(viewApply);
+  });
+
+  // how panel
+  showHowBtn.addEventListener('click', ()=> show(viewHow));
+  closeHow.addEventListener('click', ()=> show(viewMain));
+
+  backToMain1.addEventListener('click', ()=> show(viewMain));
+  toKYC.addEventListener('click', ()=> {
+    // minimal validation
+    if(!nameField.value.trim() || !phoneField.value.trim()){
+      alert('Please enter a demo name and phone (do not use real PINs/OTPs).');
+      return;
+    }
+    show(viewKYC);
+  });
+
+  backToApply.addEventListener('click', ()=> show(viewApply));
+  toSummary.addEventListener('click', ()=>{
+    // show summary
+    const amount = Number(amountMain.value) || 0;
+    const term = Number(termMain.value) || 1;
+    const calc = calculateRepayment(amount, term);
+    summaryText.innerHTML = `
+      <div class="kv"><div><strong>Name</strong></div><div>${escapeHtml(nameField.value||'[no name]')}</div></div>
+      <div class="kv"><div><strong>Phone</strong></div><div>${escapeHtml(phoneField.value||'[no phone]')}</div></div>
+      <div class="kv"><div><strong>Amount</strong></div><div>KES ${numberWithCommas(amount)}</div></div>
+      <div class="kv"><div><strong>Term</strong></div><div>${term} month(s)</div></div>
+      <div class="kv"><div><strong>APR (demo)</strong></div><div>${calc.apr}%</div></div>
+    `;
+    // store a demo submission locally for teacher use
+    const demo = {
+      name: nameField.value||'[no name]',
+      phone: phoneField.value||'[no phone]',
+      amount: amount,
+      term: term,
+      timestamp: new Date().toISOString()
+    };
+    try {
+      const arr = JSON.parse(sessionStorage.getItem('trustdemo_submissions')||'[]');
+      arr.push(demo);
+      sessionStorage.setItem('trustdemo_submissions', JSON.stringify(arr));
+    } catch(e){}
+    show(viewSummary);
+  });
+
+  backToKYC.addEventListener('click', ()=> show(viewKYC));
+
+  simulateApprove.addEventListener('click', ()=>{
+    const amount = Number(amountMain.value) || 0;
+    const term = Number(termMain.value) || 1;
+    const calc = calculateRepayment(amount, term);
+    monthlyOut.textContent = `KES ${numberWithCommas(calc.monthly)}`;
+    totalOut.textContent = `KES ${numberWithCommas(calc.total)}`;
+    approvalBox.style.display = 'block';
+  });
+
+  // id file preview (client-side only)
+  idFile.addEventListener('change', function(ev){
+    const f = ev.target.files && ev.target.files[0];
+    if(!f) { idPreview.textContent = 'No file selected.'; return;}
+    const reader = new FileReader();
+    reader.onload = function(e){
+      // show small preview (data URL) — stays in browser only
+      idPreview.innerHTML = `<img src="${e.target.result}" alt="id preview" style="max-width:100%;border-radius:8px">`;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  // Export demo submissions (session storage) — teacher-only
+  exportBtn.addEventListener('click', ()=>{
+    try {
+      const arr = JSON.parse(sessionStorage.getItem('trustdemo_submissions')||'[]');
+      if(!arr.length){ alert('No demo submissions stored in this browser session.'); return; }
+      const blob = new Blob([JSON.stringify(arr, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'trustdemo_submissions.json'; document.body.appendChild(a);
+      a.click(); a.remove(); URL.revokeObjectURL(url);
+    } catch(e){ alert('Unable to export demo submissions.'); }
+  });
+
+  // small helpers
+  function numberWithCommas(x){ return (x||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function escapeHtml(str){ return String(str).replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+  // start on main view
+  show(viewMain);
+
+})();
+</script>
+</body>
+</html>
