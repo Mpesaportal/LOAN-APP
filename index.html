@@ -1,94 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Demo Loan App — TRAINING ONLY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan App Demo - Google OAuth</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:0;display:flex;justify-content:center;align-items:flex-start;}
-.app{width:100%;max-width:420px;margin:24px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.1);overflow:hidden;}
-.header{padding:16px;background:linear-gradient(90deg,#cce4ff,#e6f0ff);display:flex;justify-content:space-between;align-items:center;}
-.header h1{margin:0;font-size:1.1rem;}
-.badge{color:#d9534f;font-weight:700;font-size:0.75rem;}
-.container{padding:16px;}
-.input{margin-bottom:12px;}
-.input label{display:block;font-weight:600;margin-bottom:4px;}
-.input input, .input select{width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;}
-.btn{padding:10px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer;}
-.btn-primary{background:#0b63ff;color:#fff;}
-.btn-ghost{background:#f0f4f8;color:#555;}
-.result{margin-top:12px;padding:12px;border-radius:8px;background:#f7faff;border:1px dashed #0b63ff;}
-.notice{background:#fff4f4;color:#d9534f;padding:10px;border-radius:8px;margin-bottom:12px;text-align:center;font-weight:700;font-size:0.8rem;}
+body { margin:0; padding:0; font-family: Arial, sans-serif; background:#f5f5f5; display:flex; justify-content:center; align-items:center; height:100vh; }
+.card { background:#fff; width:100%; max-width:380px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.2); padding:24px; text-align:center; position:relative; overflow:hidden; transition:all 0.5s ease; }
+h1 { font-weight:400; margin-bottom:24px; }
+.input { margin-bottom:16px; }
+.input label { display:block; font-weight:500; margin-bottom:4px; font-size:0.9rem; }
+.input input, .input select { width:100%; padding:10px; border-radius:4px; border:1px solid #ccc; font-size:1rem; transition: all 0.3s ease; }
+.input input:focus, .input select:focus { outline:none; border-color:#1a73e8; box-shadow:0 1px 0 0 #1a73e8 inset; }
+.btn { width:100%; padding:10px; border:none; border-radius:4px; background:#1a73e8; color:#fff; font-weight:600; cursor:pointer; margin-bottom:12px; transition: all 0.2s ease; }
+.btn:hover { transform: scale(1.03); background-color:#1669c1; }
+.btn:active { transform: scale(0.98); }
+.btn-ghost { background:#f5f5f5; color:#333; }
+.notice { font-size:0.8rem; color:#d93025; margin-top:12px; }
+.result { font-size:0.9rem; padding:8px; text-align:center; margin-top:8px; border-radius:4px; background:#e8f0fe; color:#1967d2; }
+.loader { display:flex; justify-content:center; align-items:center; gap:8px; margin:20px auto; height:40px; }
+.loader div { width:12px; height:12px; border-radius:50%; animation:jump 1s infinite; }
+.loader div:nth-child(1) { background:#1a73e8; animation-delay:0s; }
+.loader div:nth-child(2) { background:#ea4335; animation-delay:0.2s; }
+.loader div:nth-child(3) { background:#fbbc05; animation-delay:0.4s; }
+@keyframes jump { 0%,80%,100% { transform:translateY(0); opacity:0.3; } 40% { transform:translateY(-12px); opacity:1; } }
+.step { display:none; }
+.animate-field { opacity:0; transform:translateY(20px); transition: all 0.4s ease var(--delay); }
+.step.show .animate-field { opacity:1; transform:translateY(0); }
+#gSignInWrapper { display:flex; justify-content:center; margin-bottom:16px; }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="header">
-    <h1>Demo Loan App</h1>
-    <div class="badge">TRAINING ONLY</div>
-  </div>
-  <div class="container">
-    <div id="view-main">
-      <div class="input">
-        <label>Loan Amount (KES)</label>
-        <input type="number" id="amountMain" value="5000" min="1000" />
-      </div>
-      <div class="input">
-        <label>Term (months)</label>
-        <select id="termMain">
-          <option value="1">1</option>
-          <option value="3" selected>3</option>
-          <option value="6">6</option>
-          <option value="12">12</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" id="startApplyBtn">Start Application</button>
-      <div class="notice">Demo only. No real money is used.</div>
-    </div>
 
-    <div id="view-apply" style="display:none;">
-      <div class="input">
-        <label>Full Name</label>
-        <input type="text" id="nameField" placeholder="Jane Student" />
-      </div>
-      <div class="input">
-        <label>Phone Number (Demo)</label>
-        <input type="tel" id="phoneField" placeholder="+254700000000" />
-      </div>
-      <div class="input">
-        <label>Demo PIN</label>
-        <input type="number" id="pinField" placeholder="1234" />
-      </div>
-      <div class="input">
-        <label>Demo ID</label>
-        <input type="text" id="idField" placeholder="12345678" />
-      </div>
-      <button class="btn btn-primary" id="toSummary">Next: Summary</button>
-      <button class="btn btn-ghost" id="backToMain">Back</button>
-      <div class="notice">Do NOT use real PINs, IDs, or phone numbers.</div>
-    </div>
+<div class="card" id="card">
 
-    <div id="view-summary" style="display:none;">
-      <div id="summaryText"></div>
-      <button class="btn btn-primary" id="submitDemo">Submit Demo Application</button>
-      <button class="btn btn-ghost" id="backToApply">Back</button>
-      <div id="result" class="result"></div>
+  <!-- Step 1: Google Sign-In -->
+  <div class="step" id="step1" style="display:block;">
+    <div class="logo">G</div>
+    <h1>Sign in to continue</h1>
+    <div id="gSignInWrapper"></div>
+    <div class="loader" id="loginLoader" style="display:none;">
+      <div></div><div></div><div></div>
     </div>
   </div>
+
+  <!-- Step 2: Loan Form -->
+  <div class="step" id="step2">
+    <h1>Loan Application</h1>
+    <div class="input animate-field" style="--delay:0s;">
+      <label>Loan Amount (KES)</label>
+      <input type="number" id="amountMain" value="5000" min="1000">
+    </div>
+    <div class="input animate-field" style="--delay:0.1s;">
+      <label>Term (Months)</label>
+      <select id="termMain">
+        <option value="1">1</option>
+        <option value="3" selected>3</option>
+        <option value="6">6</option>
+        <option value="12">12</option>
+      </select>
+    </div>
+    <div class="input animate-field" style="--delay:0.2s;">
+      <label>Full Name</label>
+      <input type="text" id="nameField" placeholder="Jane Doe">
+    </div>
+    <div class="input animate-field" style="--delay:0.3s;">
+      <label>Phone Number</label>
+      <input type="tel" id="phoneField" placeholder="+254700000000">
+    </div>
+    <div class="input animate-field" style="--delay:0.4s;">
+      <label>Demo PIN</label>
+      <input type="number" id="pinField" placeholder="1234">
+    </div>
+    <div class="input animate-field" style="--delay:0.5s;">
+      <label>Demo ID</label>
+      <input type="text" id="idField" placeholder="12345678">
+    </div>
+    <button class="btn animate-field" style="--delay:0.6s;" id="toSummary">Next: Summary</button>
+  </div>
+
+  <!-- Step 3: Summary -->
+  <div class="step" id="step3">
+    <h1>Summary</h1>
+    <div id="summaryText"></div>
+    <button class="btn" id="submitDemo">Submit Demo Application</button>
+    <div class="notice">Demo only – no real PINs or IDs.</div>
+    <div id="result" class="result"></div>
+  </div>
+
 </div>
 
+<!-- Google Sign-In Script -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpeuirkkeC4qmp4_oiwNqCKEErX25ijxiYBbnfpXkpCzXkaR8ercoqyl9Rej30GF58/exec"; // Replace this with your Google Script Web App URL
-
-const viewMain = document.getElementById('view-main');
-const viewApply = document.getElementById('view-apply');
-const viewSummary = document.getElementById('view-summary');
-
-const startApplyBtn = document.getElementById('startApplyBtn');
-const backToMain = document.getElementById('backToMain');
-const toSummary = document.getElementById('toSummary');
-const backToApply = document.getElementById('backToApply');
-const submitDemo = document.getElementById('submitDemo');
+const step1 = document.getElementById('step1');
+const step2 = document.getElementById('step2');
+const step3 = document.getElementById('step3');
 
 const amountMain = document.getElementById('amountMain');
 const termMain = document.getElementById('termMain');
@@ -97,34 +104,52 @@ const phoneField = document.getElementById('phoneField');
 const pinField = document.getElementById('pinField');
 const idField = document.getElementById('idField');
 
+const toSummary = document.getElementById('toSummary');
+const submitDemo = document.getElementById('submitDemo');
 const summaryText = document.getElementById('summaryText');
 const result = document.getElementById('result');
 
-// Helpers
-function show(view){viewMain.style.display=view===viewMain?'block':'none';
-viewApply.style.display=view===viewApply?'block':'none';
-viewSummary.style.display=view===viewSummary?'block':'none';}
+const SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_WEB_APP_URL"; // replace with your Apps Script URL
 
-function numberWithCommas(x){return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function showStep2(){
+  step2.style.display='block';
+  setTimeout(()=>{ step2.classList.add('show'); },50);
+}
 
-// Flow buttons
-startApplyBtn.onclick = ()=>{show(viewApply);};
-backToMain.onclick = ()=>{show(viewMain);};
-backToApply.onclick = ()=>{show(viewApply);};
+// Google OAuth2 login
+function handleCredentialResponse(response){
+  console.log("Google JWT Token:", response.credential);
+  showStep2();
+}
+
+window.onload = function(){
+  google.accounts.id.initialize({
+    client_id: "YOUR_GOOGLE_CLIENT_ID",
+    callback: handleCredentialResponse
+  });
+  google.accounts.id.renderButton(
+    document.getElementById("gSignInWrapper"),
+    { theme: "outline", size: "large" }
+  );
+  google.accounts.id.prompt();
+};
+
+// Loan Form → Summary
 toSummary.onclick = ()=>{
-  const summaryHtml = `
+  summaryText.innerHTML = `
   <p><strong>Name:</strong> ${nameField.value}</p>
   <p><strong>Phone:</strong> ${phoneField.value}</p>
   <p><strong>Demo PIN:</strong> ${pinField.value}</p>
   <p><strong>Demo ID:</strong> ${idField.value}</p>
-  <p><strong>Amount:</strong> KES ${numberWithCommas(amountMain.value)}</p>
+  <p><strong>Amount:</strong> KES ${parseInt(amountMain.value).toLocaleString()}</p>
   <p><strong>Term:</strong> ${termMain.value} months</p>
   `;
-  summaryText.innerHTML = summaryHtml;
-  result.innerHTML = '';
-  show(viewSummary);
+  step2.classList.remove('show');
+  step2.style.display='none';
+  step3.style.display='block';
 };
 
+// Submit demo to Google Sheets
 submitDemo.onclick = ()=>{
   const data = {
     name: nameField.value,
@@ -133,19 +158,30 @@ submitDemo.onclick = ()=>{
     id: idField.value,
     amount: amountMain.value,
     term: termMain.value,
-    notes: 'Demo submission only'
+    notes: 'Demo submission'
   };
-  
   fetch(SCRIPT_URL,{
     method:'POST',
     body: JSON.stringify(data),
-    headers:{'Content-Type':'application/json'}
-  }).then(r=>r.json()).then(resp=>{
-    if(resp.status==='success'){
-      result.innerHTML='<p style="color:green;">Demo submission recorded safely in Google Sheet!</p>';
-    } else {result.innerHTML='<p style="color:red;">Error: '+resp.message+'</p>';}
-  }).catch(err=>{result.innerHTML='<p style="color:red;">Network error.</p>';});
+    headers:{ 'Content-Type':'application/json' }
+  }).then(r=>r.json())
+    .then(resp=>{
+      if(resp.status==='success'){
+        result.innerHTML='<p style="color:green;">Submission recorded in Google Sheet!</p>';
+        nameField.value=''; phoneField.value=''; pinField.value=''; idField.value='';
+        setTimeout(()=>{
+          step3.style.display='none';
+          step1.style.display='block';
+        },1500);
+      } else {
+        result.innerHTML='<p style="color:red;">Error: '+resp.message+'</p>';
+      }
+    })
+    .catch(err=>{
+      result.innerHTML='<p style="color:red;">Network error.</p>';
+    });
 };
 </script>
+
 </body>
 </html>
